@@ -21,7 +21,7 @@ gh workflow run android-release.yml --ref dev -f bump=patch   # or minor, major
 A dispatch fails instead of skipping. Each run:
 
 1. **plan** picks the version: the latest `android/vX.Y.Z` tag bumped by `bump`.
-2. **build** builds the unsigned `:app:bundleRelease` and `:app:assembleRelease` with no secrets
+2. **build** builds the unsigned `:app:bundlePlayRelease` and `:app:assemblePlayRelease` with no secrets
    and reports the digest of their `SHA256SUMS`.
 3. **publish** (environment `release`, allowed only on `dev`) checks out only `.github/release/android/`,
    verifies the bundle and APK against that digest, signs the bundle with the Play upload key

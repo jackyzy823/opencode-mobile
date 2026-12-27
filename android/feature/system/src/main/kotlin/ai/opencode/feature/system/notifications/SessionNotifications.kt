@@ -409,9 +409,7 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
          * The push environment the relay seals: [FCM_ENVIRONMENT] when the build carries a Firebase
          * configuration (FCM can mint tokens), else null and the build offers no notifications.
          */
-        val environment: String? by lazy {
-            FCM_ENVIRONMENT.takeIf { FcmPushTokenProvider.isConfigured(dependency(AppContext).applicationContext) }
-        }
+        val environment: String? by lazy { dependency(PushTokenProvider).environment }
 
         /** Whether this build can offer notifications at all. */
         val isAvailable: Boolean get() = environment != null && RELAY_URL.toHttpUrlOrNull()?.isHttps == true
@@ -421,7 +419,7 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
 
         private val savedKey = SharedKey.keychain("session-notification-callbacks", Saved())
 
-        val shared: SessionNotifications by lazy { SessionNotifications(FcmPushTokenProvider(dependency(AppContext).applicationContext)) }
+        val shared: SessionNotifications by lazy { SessionNotifications(dependency(PushTokenProvider)) }
 
         private val json = Json { ignoreUnknownKeys = true }
 
@@ -494,10 +492,18 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
 }
 
 /**
- * The push channel's token, behind an interface. The live provider is FCM's
- * ([FcmPushTokenProvider]); it reports failure at once in a build with no Firebase configuration.
+ * The push channel's token, behind an interface. The app's `play` flavor installs FCM's provider;
+ * the default has no push channel (`fdroid`), so [environment] is null and registering fails at once.
  */
 fun interface PushTokenProvider {
+    /** The relay's push environment, or null when this build has no push channel. */
+    val environment: String? get() = null
+
     /** Asks for the token; exactly one of the callbacks runs, now or later. */
     fun register(onToken: (String) -> Unit, onFailure: () -> Unit)
+
+    companion object Key : DependencyKey<PushTokenProvider> {
+        override val liveValue = PushTokenProvider { _, onFailure -> onFailure() }
+        override val testValue = liveValue
+    }
 }

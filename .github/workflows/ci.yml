@@ -84,7 +84,7 @@ jobs:
         run: scripts/check.sh
 
       - name: Name the APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk "opencode-android-${OC_VERSION_SUFFIX}.apk"
+        run: cp android/app/build/outputs/apk/play/debug/app-play-debug.apk "opencode-android-${OC_VERSION_SUFFIX}.apk"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

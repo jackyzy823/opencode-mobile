@@ -215,7 +215,7 @@ Compose/M3 (+ adaptive), Navigation3. Pre-declared for areas: Glance + WorkManag
 CameraX (composer), Media3 + androidx.browser/webkit (media), Stream WebRTC (voice; iOS uses
 Google's libwebrtc), jlatexmath (transcript; iOS's Markdown and highlighter are
 self-written, so port them first and use a library only where iOS did, e.g. SwiftMath →
-jlatexmath), Firebase Messaging (push; keep it behind an interface until credentials exist).
+jlatexmath), Firebase Messaging (push; `play` flavor of `:app` only, behind `PushTokenProvider` in `:feature:system`).
 Add a new library only with a one-line justification here.
 - `com.google.zxing:core` (settings): decodes the pairing QR from CameraX frames, as iOS's
   AVFoundation QR metadata output does; pure Java, no Play services (ML Kit would need them).
@@ -230,6 +230,10 @@ Add a new library only with a one-line justification here.
   `scripts/check.sh :feature:composer` for one module). Gradle memory is capped in
   `gradle.properties` because ~10 agents build concurrently; don't raise it, don't run
   `./gradlew clean` on the whole project.
+- `:app` has `play` and `fdroid` flavors (`distribution` dimension); library modules stay
+  flavor-free. FCM (`OpenCodeMessagingService`, its manifest entry, `firebase.xml` and
+  `libs.firebase.messaging`) lives only in `:app`'s `src/play` and is installed through
+  `PushTokenProvider` in `AppDependencies`; `fdroid` ships no Play services or Firebase.
 - JDK 17: `export JAVA_HOME=/opt/homebrew/opt/openjdk@17`. SDK: `~/Library/Android/sdk`.
 - Emulator: AVD `OpenCode_API_36` (Pixel 8, API 36). `scripts/emu.sh boot [port]` (headless,
   read-only, so several agents can each run one on their own even port), `scripts/emu.sh

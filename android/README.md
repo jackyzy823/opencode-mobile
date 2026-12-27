@@ -44,9 +44,15 @@ so uninstall the previous debug build before installing the next.
 ## Build
 
 ```sh
-scripts/check.sh                 # assemble, lint and unit tests for every module (what CI runs)
-./gradlew :app:assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
+scripts/check.sh                    # assemble, lint and unit tests for every module and flavor (what CI runs)
+./gradlew :app:assemblePlayDebug    # Google Play build (FCM push): app/build/outputs/apk/play/debug/app-play-debug.apk
+./gradlew :app:assembleFdroidDebug  # F-Droid build (no Play services or FCM): app/build/outputs/apk/fdroid/debug/app-fdroid-debug.apk
 ```
+
+`:app` has `play` and `fdroid` product flavors (dimension `distribution`); library modules are
+flavor-free. Firebase Messaging (`OpenCodeMessagingService`, its manifest entry, `firebase.xml`
+and the `firebase-messaging` dependency) is only in `:app`'s `src/play`, installed through
+`PushTokenProvider`; `fdroid` builds without Play services and offers no push notifications.
 
 Needs JDK 17 and the Android SDK with platform 37.
 

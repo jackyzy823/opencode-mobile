@@ -2,7 +2,7 @@
 # Emulator workflow for the OpenCode_API_36 AVD (Pixel 8, android-36 google_apis_playstore;
 # arm64 on Apple silicon, x86_64 on Intel/AMD).
 #   scripts/emu.sh boot [port]     # headless, read-only (several agents can each boot one; even port 5554–5680)
-#   scripts/emu.sh install [port]  # assembleDebug + install + launch
+#   scripts/emu.sh install [port]  # assemblePlayDebug + install + launch
 #   scripts/emu.sh shot <file.png> [port]
 #   scripts/emu.sh kill [port]
 # The session-lab fixture server on the host is http://10.0.2.2:4110 from the emulator.
@@ -63,8 +63,8 @@ case "$command" in
     ;;
   install)
     port=${2:-5554}
-    ./gradlew :app:assembleDebug
-    "$ADB" -s "emulator-$port" install -r -t app/build/outputs/apk/debug/app-debug.apk
+    ./gradlew :app:assemblePlayDebug
+    "$ADB" -s "emulator-$port" install -r -t app/build/outputs/apk/play/debug/app-play-debug.apk
     "$ADB" -s "emulator-$port" shell am start -W -n "$APP_ID/ai.opencode.app.MainActivity"
     ;;
   shot)

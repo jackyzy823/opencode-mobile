@@ -23,6 +23,11 @@ android {
             ?: ("0.1.0" + (providers.environmentVariable("OC_VERSION_SUFFIX").orNull?.let { "-$it" } ?: ""))
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("play")
+        create("fdroid")
+    }
     // The release bundle is built unsigned; android-release.yml signs it with the Play upload key.
     buildTypes {
         debug {
@@ -78,13 +83,14 @@ dependencies {
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.work.runtime)
+    "playImplementation"(libs.firebase.messaging)
     debugImplementation(libs.compose.ui.tooling)
     // TestIsolationGuard, WireFixture and the network block (see AGENTS.md "Tests").
     testImplementation(testFixtures(project(":server")))
     // AppWideWorkTests: real window stores, whose sends need Android's main looper.
     testImplementation(libs.robolectric)
     constraints {
-        implementation(libs.androidx.fragment) {
+        "playImplementation"(libs.androidx.fragment) {
             because("Firebase Messaging's Play services pull in fragment 1.1.0, which Google Play flags as outdated")
         }
         implementation(libs.androidx.navigationevent) {
