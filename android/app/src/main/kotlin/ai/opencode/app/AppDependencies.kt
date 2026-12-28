@@ -9,7 +9,6 @@ import ai.opencode.core.tuning.DeveloperMode
 import ai.opencode.feature.composer.PendingPrompt
 import ai.opencode.feature.composer.PromptOutbox
 import ai.opencode.feature.composer.ComposerFileAttachment
-import ai.opencode.feature.system.notifications.PushTokenProvider
 import ai.opencode.feature.voice.ShutterSystemSound
 import ai.opencode.feature.voice.VoiceAdmissionRecorder
 import ai.opencode.feature.voice.VoiceCallDiagnostics
@@ -42,7 +41,6 @@ internal object AppDependencies {
     fun install(application: Application) {
         val registry = VoiceScreenActivityRegistry()
         DependencyValues.installRoot {
-            this[PushTokenProvider] = createPushTokenProvider(application)
             // Sound Effects borrow the idle audio session through voice's owner: none plays while a
             // call, dictation or media holds it.
             this[AudioSessionIdleState] = object : AudioSessionIdleState {

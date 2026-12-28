@@ -4,7 +4,7 @@
     <application>
         <!-- Push (FCM). -->
         <service
-            android:name=".OpenCodeMessagingService"
+            android:name=".notifications.OpenCodeMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />

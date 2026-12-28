@@ -14,6 +14,12 @@ dependencies {
     implementation(libs.androidx.work.runtime)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.process)
+    "playImplementation"(libs.firebase.messaging)
+    constraints {
+        "playImplementation"(libs.androidx.fragment) {
+            because("Firebase Messaging's Play services pull in fragment 1.1.0, which Google Play flags as outdated")
+        }
+    }
     implementation(libs.androidx.datastore.preferences)
     // Share encoder pixels, AppSearch documents, MimeTypeMap and the live inbox's Context in the ported JVM tests.
     testImplementation(libs.robolectric)

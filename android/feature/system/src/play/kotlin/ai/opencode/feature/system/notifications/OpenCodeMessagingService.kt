@@ -1,9 +1,6 @@
-package ai.opencode.app
+package ai.opencode.feature.system.notifications
 
 import ai.opencode.core.log.AppLog
-import ai.opencode.feature.system.notifications.PushTokenProvider
-import ai.opencode.feature.system.notifications.SessionNotifications
-import ai.opencode.feature.system.notifications.SessionPushNotifications
 import android.content.Context
 import com.google.firebase.FirebaseApp
 import com.google.firebase.messaging.FirebaseMessaging
@@ -13,7 +10,7 @@ import com.google.firebase.messaging.RemoteMessage
 /**
  * FCM, the push channel behind [PushTokenProvider]. Firebase's init provider makes the default
  * `FirebaseApp` from the `google_app_id`, `gcm_defaultSenderId`, `google_api_key` and
- * `project_id` string resources in `src/play`; a build without them has no `FirebaseApp`, so
+ * `project_id` string resources in `:app`; a build without them has no `FirebaseApp`, so
  * [FcmPushTokenProvider] fails at once and this service never runs.
  *
  * The relay sends a data-only, high-priority FCM message, so the app builds the notification
@@ -52,3 +49,5 @@ class FcmPushTokenProvider(private val context: Context) : PushTokenProvider {
             runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
     }
 }
+
+internal fun createPushTokenProvider(context: Context): PushTokenProvider = FcmPushTokenProvider(context)

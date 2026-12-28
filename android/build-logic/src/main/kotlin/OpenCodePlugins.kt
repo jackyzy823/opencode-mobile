@@ -35,6 +35,11 @@ private fun Project.configureKotlin() {
 }
 
 private fun CommonExtension.configureCommon() {
+    flavorDimensions += "distribution"
+    productFlavors.apply {
+        create("play")
+        create("fdroid")
+    }
     compileSdk {
         version = release(OpenCodeBuild.COMPILE_SDK) { minorApiLevel = OpenCodeBuild.COMPILE_SDK_MINOR }
     }

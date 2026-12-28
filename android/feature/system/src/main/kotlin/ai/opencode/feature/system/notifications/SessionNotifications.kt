@@ -409,7 +409,7 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
          * The push environment the relay seals: [FCM_ENVIRONMENT] when the build carries a Firebase
          * configuration (FCM can mint tokens), else null and the build offers no notifications.
          */
-        val environment: String? by lazy { dependency(PushTokenProvider).environment }
+        val environment: String? by lazy { tokens.environment }
 
         /** Whether this build can offer notifications at all. */
         val isAvailable: Boolean get() = environment != null && RELAY_URL.toHttpUrlOrNull()?.isHttps == true
@@ -419,7 +419,9 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
 
         private val savedKey = SharedKey.keychain("session-notification-callbacks", Saved())
 
-        val shared: SessionNotifications by lazy { SessionNotifications(dependency(PushTokenProvider)) }
+        private val tokens: PushTokenProvider by lazy { createPushTokenProvider(dependency(AppContext).applicationContext) }
+
+        val shared: SessionNotifications by lazy { SessionNotifications(tokens) }
 
         private val json = Json { ignoreUnknownKeys = true }
 
@@ -492,8 +494,9 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
 }
 
 /**
- * The push channel's token, behind an interface. The app's `play` flavor installs FCM's provider;
- * the default has no push channel (`fdroid`), so [environment] is null and registering fails at once.
+ * The push channel's token, behind an interface. The `play` flavor uses FCM
+ * ([FcmPushTokenProvider]); the `fdroid` flavor has no push channel, so [environment] is null and
+ * registering fails at once.
  */
 fun interface PushTokenProvider {
     /** The relay's push environment, or null when this build has no push channel. */
@@ -501,9 +504,4 @@ fun interface PushTokenProvider {
 
     /** Asks for the token; exactly one of the callbacks runs, now or later. */
     fun register(onToken: (String) -> Unit, onFailure: () -> Unit)
-
-    companion object Key : DependencyKey<PushTokenProvider> {
-        override val liveValue = PushTokenProvider { _, onFailure -> onFailure() }
-        override val testValue = liveValue
-    }
 }

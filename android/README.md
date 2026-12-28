@@ -49,10 +49,10 @@ scripts/check.sh                    # assemble, lint and unit tests for every mo
 ./gradlew :app:assembleFdroidDebug  # F-Droid build (no Play services or FCM): app/build/outputs/apk/fdroid/debug/app-fdroid-debug.apk
 ```
 
-`:app` has `play` and `fdroid` product flavors (dimension `distribution`); library modules are
-flavor-free. Firebase Messaging (`OpenCodeMessagingService`, its manifest entry, `firebase.xml`
-and the `firebase-messaging` dependency) is only in `:app`'s `src/play`, installed through
-`PushTokenProvider`; `fdroid` builds without Play services and offers no push notifications.
+Every module has `play` and `fdroid` product flavors (dimension `distribution`). Firebase
+Messaging (the `firebase-messaging` dependency, `OpenCodeMessagingService` and its manifest entry
+in `:feature:system`, and `firebase.xml` in `:app`) is only in `src/play`; `fdroid` builds without
+Play services and offers no push notifications.
 
 Needs JDK 17 and the Android SDK with platform 37.
 
