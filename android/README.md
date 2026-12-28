@@ -52,7 +52,8 @@ scripts/check.sh                    # assemble, lint and unit tests for every mo
 Every module has `play` and `fdroid` product flavors (dimension `distribution`). Firebase
 Messaging (the `firebase-messaging` dependency, `OpenCodeMessagingService` and its manifest entry
 in `:feature:system`, and `firebase.xml` in `:app`) is only in `src/play`; `fdroid` builds without
-Play services and offers no push notifications.
+Play services and offers no push notifications. `fdroid` uses the `ai.opencode.mobilecode.foss`
+package ID, so it installs beside the Play build.
 
 Needs JDK 17 and the Android SDK with platform 37.
 

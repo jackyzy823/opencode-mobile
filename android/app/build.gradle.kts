@@ -23,6 +23,8 @@ android {
             ?: ("0.1.0" + (providers.environmentVariable("OC_VERSION_SUFFIX").orNull?.let { "-$it" } ?: ""))
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    // F-Droid's build installs beside the Play build.
+    productFlavors.getByName("fdroid").applicationIdSuffix = ".foss"
     // The release bundle is built unsigned; android-release.yml signs it with the Play upload key.
     buildTypes {
         debug {

@@ -233,7 +233,8 @@ Add a new library only with a one-line justification here.
 - Every module has `play` and `fdroid` flavors (`distribution` dimension, declared in the convention
   plugin), so the unqualified `*Debug` tasks build and test both. FCM (`OpenCodeMessagingService`,
   its manifest entry and the `firebase-messaging` dependency in `:feature:system`, `firebase.xml`
-  in `:app`) lives only in `src/play`; `fdroid` ships no Play services or Firebase.
+  in `:app`) lives only in `src/play`; `fdroid` ships no Play services or Firebase, adds the
+  `.foss` application ID suffix and installs beside the Play build.
 - JDK 17: `export JAVA_HOME=/opt/homebrew/opt/openjdk@17`. SDK: `~/Library/Android/sdk`.
 - Emulator: AVD `OpenCode_API_36` (Pixel 8, API 36). `scripts/emu.sh boot [port]` (headless,
   read-only, so several agents can each run one on their own even port), `scripts/emu.sh
